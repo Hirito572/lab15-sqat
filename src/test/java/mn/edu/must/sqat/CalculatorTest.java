@@ -72,4 +72,22 @@ class CalculatorTest {
             () -> calc.divide(10, 0)
         );
     }
+
+        @Test
+    @DisplayName("multiply: int overflow")
+    void multiplyOverflowThrows() {
+        assertThrows(
+            ArithmeticException.class,
+            () -> calc.multiply(Integer.MAX_VALUE, 2)
+        );
+    }
+
+    @Test
+    @DisplayName("divide: int overflow")
+    void divideOverflowThrows() {
+        assertThrows(
+            ArithmeticException.class,
+            () -> calc.divide(Integer.MIN_VALUE, -1)
+        );
+    }
 }
