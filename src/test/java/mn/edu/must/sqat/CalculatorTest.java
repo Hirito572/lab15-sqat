@@ -72,4 +72,46 @@ class CalculatorTest {
             () -> calc.divide(10, 0)
         );
     }
+
+    @Test
+    @DisplayName("multiply: int overflow")
+    void multiplyOverflowThrows() {
+        assertThrows(
+            ArithmeticException.class,
+            () -> calc.multiply(Integer.MAX_VALUE, 2)
+        );
+    }
+
+    @Test
+    @DisplayName("divide: int overflow")
+    void divideOverflowThrows() {
+        assertThrows(
+            ArithmeticException.class,
+            () -> calc.divide(Integer.MIN_VALUE, -1)
+        );
+    }
+
+    @Test
+    @DisplayName("percentOf: 25 нь 200-гийн 12.5 хувь")
+    void percentOfFractionalResult() {
+        assertEquals(12.5, calc.percentOf(25, 200), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг бол тэг буцаана")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(5, 0));
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг тооны хувийг тоймлохгүй")
+    void percentOfNegativeThird() {
+        assertEquals(-33.333333333, calc.percentOf(-1, 3), 1e-9);
+    }
+
+    @Test
+    @DisplayName("percentOf: int төрлийн хамгийн их утгыг өөртэй нь харьцуулахад 100 хувь")
+    void percentOfIntegerMaxValue() {
+        assertEquals(100.0, calc.percentOf(Integer.MAX_VALUE, Integer.MAX_VALUE), 1e-9);
+    }
 }
