@@ -18,7 +18,7 @@ public final class Calculator {
         return a - b;
     }
 
-        /** Хоёр тооны үржвэр. */
+    /** Хоёр тооны үржвэр. */
     public int multiply(int a, int b) {
         return Math.multiplyExact(a, b);
     }
@@ -34,8 +34,10 @@ public final class Calculator {
         return a / b;
     }
 
-        public double Percent_Of(int a, int b) {
-        if (b == 0) return 0;
-        return a*100.0/b;
+    public double percentOf(int a, int b) {
+        if (b == 0) {
+            return 0;
+        }
+        return a * 100.0 / b;
     }
 }
